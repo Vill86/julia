@@ -111,7 +111,21 @@ h1 svg{animation:mark 1s .25s both}
 }
 @media(max-width:800px){.orbit{width:60%;max-width:230px}.bodywork .wrap{gap:36px}.bodywork .tag{letter-spacing:1px}.bodywork .tag:before{width:18px}}
 @media(max-width:370px){header .btn{font-size:12px;padding:7px 10px}#burger{margin-left:4px}.logo{font-size:30px}}
-</style>
+.band{display:block;width:100%;overflow:hidden;padding-inline:0;text-align:left;touch-action:manipulation}
+.band:focus-visible{outline:3px solid var(--pink);outline-offset:-5px}
+.track,.cycle{display:flex;width:max-content;align-items:center}
+.cycle{--space:clamp(25px,3.8vw,96px);min-width:100vw;justify-content:space-around;gap:var(--space);padding-inline:calc(var(--space)/2)}
+.track{animation:roll 28s linear infinite;will-change:transform}
+@keyframes roll{to{transform:translateX(-50%)}}
+.band.paused .track{animation-play-state:paused}
+@media(max-width:800px){
+.track{animation-duration:21s}
+.hero,.split{grid-template-columns:minmax(0,1fr)}
+header .btn,#burger,nav a{min-height:44px}
+#burger{width:44px}
+h2,h3,summary,.tag{overflow-wrap:anywhere}
+.service{grid-template-columns:minmax(0,1fr) auto;gap:16px}
+}</style>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
 <g id="flower" fill="none" stroke="currentColor" stroke-width="1.45">
 <ellipse cx="25" cy="14" rx="6.8" ry="12.5" transform="rotate(0 25 25)"/><ellipse cx="25" cy="14" rx="6.8" ry="12.5" transform="rotate(45 25 25)"/><ellipse cx="25" cy="14" rx="6.8" ry="12.5" transform="rotate(90 25 25)"/><ellipse cx="25" cy="14" rx="6.8" ry="12.5" transform="rotate(135 25 25)"/><ellipse cx="25" cy="14" rx="6.8" ry="12.5" transform="rotate(180 25 25)"/><ellipse cx="25" cy="14" rx="6.8" ry="12.5" transform="rotate(225 25 25)"/><ellipse cx="25" cy="14" rx="6.8" ry="12.5" transform="rotate(270 25 25)"/><ellipse cx="25" cy="14" rx="6.8" ry="12.5" transform="rotate(315 25 25)"/>
@@ -142,7 +156,7 @@ h1 svg{animation:mark 1s .25s both}
 </svg>
 </figure>
 </section>
-<div class="band" aria-hidden="true">Тело <b>✳</b> Чувства <b>✳</b> Желание <b>✳</b> Близость <b>✳</b> Удовольствие <b>✳</b> Тело</div>
+<button type="button" class="band" aria-label="Приостановить бегущую строку"><span class="track" aria-hidden="true"><span class="cycle">Тело <b>✳</b> Чувства <b>✳</b> Желание <b>✳</b> Близость <b>✳</b> Удовольствие <b>✳</b></span><span class="cycle">Тело <b>✳</b> Чувства <b>✳</b> Желание <b>✳</b> Близость <b>✳</b> Удовольствие <b>✳</b></span></span></button>
 <section class="wrap block split" id="topics">
 <div><div class="tag">С чем работаю</div><h2>О чём можно<br><em>поговорить?</em></h2></div>
 <div>
@@ -211,7 +225,16 @@ if('IntersectionObserver' in window){
  const watch=new IntersectionObserver(items=>{for(const item of items)if(item.isIntersecting){item.target.classList.add('play');watch.unobserve(item.target)}},{threshold:.35});
  watch.observe(document.querySelector('.orbit'));
 }
-</script>
+const ribbon=document.querySelector('.band');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+function pauseRibbon(paused){
+ ribbon.classList.toggle('paused',paused);
+ ribbon.setAttribute('aria-label',paused?'Запустить бегущую строку':'Приостановить бегущую строку');
+}
+pauseRibbon(reduced.matches);
+ribbon.onclick=()=>pauseRibbon(!ribbon.classList.contains('paused'));
+reduced.addEventListener('change',()=>pauseRibbon(reduced.matches));</script>
 </html>
+
 
 
