@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Юлия — психолог, сексолог, телесно-ориентированный терапевт</title>
+<meta name="description" content="Юлия, 7 лет практики. Психологические консультации, сексология и телесно-ориентированная терапия. Темы встреч, цены и запись.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#56112a;--wine:#781238;--pink:#ffb6c8;--paper:#fff6ed;--rose:#ad2550;--rule:#72153137}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 Arial,sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+a{color:inherit;text-decoration:none}
+button{color:inherit;background:none;border:none;cursor:pointer}
+.wrap{width:86%;max-width:1360px;margin:auto}
+header,.row,nav,.logo,.btn,.tag,footer{display:flex;align-items:center}
+header,footer,.row{justify-content:space-between}
+header{height:94px;border-bottom:1px solid var(--rule);position:relative;z-index:3}
+.logo{font:italic 44px/1 'Times New Roman',serif;letter-spacing:-3px;gap:10px}
+.logo svg{width:45px;height:48px}
+nav{gap:clamp(20px,3vw,60px);font-size:15px}
+nav a:hover,footer>a:hover{color:var(--rose);text-decoration:underline;text-underline-offset:6px}
+.btn{display:inline-flex;justify-content:center;gap:26px;background:var(--wine);color:var(--paper);padding:19px 30px;border-radius:90px;font-size:16px;transition:.25s;line-height:1.3}
+.btn:after{content:"↗";font:23px/1 Arial;transition:transform .25s}
+.btn:hover:after{transform:translate(3px,-3px)}
+.small{background:transparent;color:inherit;border:1px solid;padding:12px 23px;font-size:15px;gap:18px}
+.btn:hover{background:var(--rose);color:white}
+#burger{display:none}
+main{overflow:hidden}
+.hero{display:grid;grid-template-columns:55% 41%;gap:4%;align-items:center;padding:clamp(35px,3.8vw,68px) 0}
+.tag{gap:13px;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase}
+.tag:before{content:'';width:35px;height:1px;background:currentColor}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font:400 1em/.96 'Times New Roman',serif;letter-spacing:-.055em}
+h1{font-size:clamp(60px,7.65vw,121px);margin:2vw 0 2.2vw}
+em{font-weight:normal;color:var(--rose)}
+h1 em{position:relative;display:inline-block}
+h1 svg{position:absolute;width:82%;left:17%;bottom:-.17em;transform:rotate(-2deg)}
+.intro{max-width:450px;line-height:1.52;color:#50363a;font-size:clamp(17px,1.35vw,22px);margin:0 6% 2.2vw 0}
+figure{position:relative;aspect-ratio: .824}
+figure img{width:100%;height:100%;position:absolute;object-fit:cover;object-position:center 21%;border-radius:50% 50% 5px 5px / 41.2% 41.2% 5px 5px}
+.seal{position:absolute;left:-15%;bottom:8%;width:31%;transform:rotate(-11deg)}
+.bloom{position:absolute;width:46%;bottom:-3%;right:-17%;color:#e97590;filter:drop-shadow(0 1px 0 #66102940)}
+.stars{position:absolute;top:3%;left:2%;width:16%}
+.band{display:flex;align-items:center;justify-content:space-evenly;gap:2vw;white-space:nowrap;background:var(--wine);color:#ffc7d4;font:italic clamp(24px,2.7vw,50px)/1.1 'Times New Roman',serif;padding:25px 0;letter-spacing:-.025em}
+.band b{font:normal .75em Georgia}
+.block{padding:clamp(68px,8vw,140px) 0}
+.split{display:grid;grid-template-columns:42% 52%;gap:6%}
+h2{font-size:clamp(48px,5.5vw,92px);margin:28px 0}
+details{border-bottom:1px solid var(--rule)}
+details:first-child{border-top:1px solid var(--rule)}
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 0;font:normal clamp(23px,2vw,34px)/1.16 Georgia,serif;letter-spacing:-.04em}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font:28px Arial;color:var(--rose)}
+details[open] summary:after{content:'−'}
+details p,.service p{color:#593f42;padding:0 7% 26px 0}
+.about{background:#ffdae0;position:relative}
+.about .wrap{position:relative}
+.about p{max-width:660px;margin:0 0 20px;font-size:clamp(18px,1.55vw,25px)}
+.about .split{align-items:center}
+.about h2{margin-bottom:0}
+.service{display:grid;grid-template-columns:5% 55% 19% 21%;align-items:center;border-top:1px solid var(--rule);padding:34px 0}
+.service:last-child{border-bottom:1px solid var(--rule)}
+.service i{align-self:start;margin-top:8px;color:var(--rose)}
+h3,.price{font:normal clamp(27px,2.6vw,45px)/1.12 'Times New Roman',serif;letter-spacing:-.04em}
+.service p{max-width:550px;margin-top:12px;padding-bottom:0}
+.service a{justify-self:end}
+#prices h2{margin-bottom:50px}
+#faq{padding-top:18px}
+.end{background:var(--ink);text-align:center;color:var(--paper)}
+.end em{color:var(--pink)}
+.end p{max-width:490px;margin:0 auto 30px}
+.end .btn{background:var(--pink);color:var(--ink)}
+.end .btn:hover{background:var(--paper)}
+footer{padding:28px 0;font-size:15px}
+@media(max-width:1050px){
+nav{gap:16px;font-size:14px}.wrap{width:90%}.hero{grid-template-columns:54% 42%}h1{font-size:8vw}.btn{font-size:15px;padding:15px 20px}.small{padding:11px 16px;gap:8px}.bloom{right:-12%}.intro{font-size:16px}.service{grid-template-columns:5% 52% 19% 24%}
+}
+@media(max-width:800px){
+header{height:72px}.logo{font-size:35px;gap:6px}.logo svg{width:34px}
+#burger{display:block;width:40px;padding:8px 4px;margin-left:12px}
+#burger:before,#burger:after{content:'';display:block;height:1.5px;background:currentColor;margin:7px 0}
+header .btn{margin-left:auto;font-size:14px;padding:8px 15px}
+nav{display:none;position:absolute;top:100%;width:100%;background:var(--paper);box-shadow:0 18px 22px #52102a18;padding:24px;font-size:18px}
+nav.open{display:grid}
+.hero{grid-template-columns:1fr;gap:36px;padding:40px 0 30px}
+h1{font-size:min(15.1vw,95px);margin:20px 0 28px}.intro{margin:0 0 22px;max-width:420px}
+.tag{font-size:10px;letter-spacing:1.6px}
+figure{width:82%;max-width:420px;margin:auto;left:2%}
+.band{justify-content:center;gap:24px;padding:18px 0}
+.split{grid-template-columns:1fr;gap:24px}
+.service{grid-template-columns:1fr auto;gap:20px}.service i{display:none}.service div{grid-column:1/-1}
+.service p{padding:0;font-size:16px}
+#prices h2{margin-bottom:30px}
+footer{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.bodywork{background:#67112e;color:var(--paper)}
+.bodywork em,.bodywork .tag{color:var(--pink)}
+.bodywork p{margin-top:16px;max-width:540px}
+.bodywork .split{align-items:center}
+.orbit{width:90%;max-width:430px;margin:auto;color:var(--pink)}
+.orbit ellipse{transform-origin:center}
+@media(prefers-reduced-motion:no-preference){
+@keyframes trace{from{stroke-dashoffset:1500}to{stroke-dashoffset:0}}
+@keyframes openPetal{0%,100%{transform:scale(.85)}50%{transform:scale(1.02)}}
+@keyframes mark{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+h1 svg{animation:mark 1s .25s both}
+.bloom path{stroke-dasharray:1500;animation:trace 2.4s ease-out both}
+.orbit.play ellipse{animation:openPetal 6s ease-in-out 2}
+.orbit.play ellipse:nth-child(even){animation-delay:.45s}
+}
+@media(max-width:800px){.orbit{width:60%;max-width:230px}.bodywork .wrap{gap:36px}.bodywork .tag{letter-spacing:1px}.bodywork .tag:before{width:18px}}
+@media(max-width:370px){header .btn{font-size:12px;padding:7px 10px}#burger{margin-left:4px}.logo{font-size:30px}}
+</style>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<g id="flower" fill="none" stroke="currentColor" stroke-width="1.45">
+<ellipse cx="25" cy="14" rx="6.8" ry="12.5" transform="rotate(0 25 25)"/><ellipse cx="25" cy="14" rx="6.8" ry="12.5" transform="rotate(45 25 25)"/><ellipse cx="25" cy="14" rx="6.8" ry="12.5" transform="rotate(90 25 25)"/><ellipse cx="25" cy="14" rx="6.8" ry="12.5" transform="rotate(135 25 25)"/><ellipse cx="25" cy="14" rx="6.8" ry="12.5" transform="rotate(180 25 25)"/><ellipse cx="25" cy="14" rx="6.8" ry="12.5" transform="rotate(225 25 25)"/><ellipse cx="25" cy="14" rx="6.8" ry="12.5" transform="rotate(270 25 25)"/><ellipse cx="25" cy="14" rx="6.8" ry="12.5" transform="rotate(315 25 25)"/>
+</g></defs></svg>
+<header class="wrap" id="top">
+<a class="logo" href="#top"><svg viewBox="0 0 50 50"><use href="#flower"/></svg>Юлия</a>
+<nav id="menu"><a href="#topics">С чем работаю</a><a href="#about">Обо мне</a><a href="#prices">Консультации</a><a href="#faq">Вопросы</a></nav>
+<a class="btn small" href="#contact">Записаться</a>
+<button id="burger" aria-controls="menu" aria-expanded="false" aria-label="Меню"></button>
+</header>
+<main>
+<section class="hero wrap">
+<div>
+<div class="tag">Психолог · Сексолог</div>
+<h1>Ближе к себе.<br>К телу.<br><em>К желаниям.<svg viewBox="0 0 360 17" fill="currentColor" aria-hidden="true"><path d="M1 14Q146 -7 355 8Q360 11 349 11Q167 1 11 16Z"/></svg></em></h1>
+<p class="intro">Я Юлия, психолог-сексолог и&nbsp;телесно-ориентированный терапевт. Помогаю услышать своё тело и&nbsp;говорить о&nbsp;том, чего хочется в&nbsp;близости.</p>
+<a class="btn" href="#prices">Выбрать консультацию</a>
+</div>
+<figure>
+<img src="portrait.png" alt="Юлия, психолог-сексолог" width="1200" height="1600">
+<img src="Юля.jpg" alt="" style="mask-image:radial-gradient(ellipse 16% 25% at 52% 32%,black 72%,transparent 100%)"><svg class="stars" viewBox="0 0 80 90" fill="currentColor" aria-hidden="true"><path d="M46 0Q48 36 73 38Q48 40 46 76Q44 40 19 38Q44 36 46 0M12 52Q13 68 25 69Q13 70 12 86Q11 70 0 69Q11 68 12 52"/></svg>
+<svg class="seal" viewBox="-80 -80 160 160" role="img" aria-label="7 лет практики">
+<path fill="#ffb5c7" d="M78.70 0.00L78.58 1.23L78.24 2.46L77.70 3.66L77.00 4.84L76.19 6.00L75.33 7.12L74.48 8.22L73.69 9.31L73.03 10.39L72.53 11.49L72.21 12.60L72.08 13.75L72.15 14.94L72.37 16.18L72.71 17.46L73.12 18.77L73.55 20.12L73.94 21.48L74.22 22.83L74.36 24.16L74.31 25.44L74.04 26.66L73.56 27.80L72.86 28.85L71.98 29.81L70.94 30.70L69.80 31.52L68.61 32.29L67.43 33.03L66.30 33.78L65.28 34.56L64.40 35.40L63.68 36.32L63.13 37.34L62.75 38.45L62.51 39.67L62.37 40.97L62.30 42.34L62.25 43.75L62.16 45.16L61.99 46.54L61.70 47.86L61.25 49.07L60.62 50.15L59.82 51.09L58.84 51.88L57.71 52.51L56.46 53.02L55.12 53.41L53.74 53.74L52.37 54.04L51.04 54.35L49.79 54.71L48.64 55.18L47.63 55.76L46.74 56.50L45.97 57.38L45.31 58.41L44.72 59.56L44.18 60.81L43.65 62.11L43.10 63.41L42.48 64.67L41.78 65.83L40.97 66.85L40.04 67.70L38.99 68.35L37.82 68.80L36.56 69.05L35.22 69.13L33.84 69.07L32.43 68.92L31.03 68.73L29.67 68.56L28.35 68.45L27.11 68.46L25.93 68.63L24.83 68.97L23.79 69.50L22.81 70.20L21.86 71.06L20.93 72.03L19.99 73.06L19.03 74.10L18.03 75.09L16.98 75.97L15.88 76.70L14.73 77.22L13.53 77.53L12.29 77.60L11.02 77.45L9.74 77.11L8.46 76.61L7.18 76.00L5.93 75.34L4.70 74.70L3.50 74.13L2.32 73.68L1.15 73.40L0.00 73.30L-1.15 73.40L-2.32 73.68L-3.50 74.13L-4.70 74.70L-5.93 75.34L-7.18 76.00L-8.46 76.61L-9.74 77.11L-11.02 77.45L-12.29 77.60L-13.53 77.53L-14.73 77.22L-15.88 76.70L-16.98 75.97L-18.03 75.09L-19.03 74.10L-19.99 73.06L-20.93 72.03L-21.86 71.06L-22.81 70.20L-23.79 69.50L-24.83 68.97L-25.93 68.63L-27.11 68.46L-28.35 68.45L-29.67 68.56L-31.03 68.73L-32.43 68.92L-33.84 69.07L-35.22 69.13L-36.56 69.05L-37.82 68.80L-38.99 68.35L-40.04 67.70L-40.97 66.85L-41.78 65.83L-42.48 64.67L-43.10 63.41L-43.65 62.11L-44.18 60.81L-44.72 59.56L-45.31 58.41L-45.97 57.38L-46.74 56.50L-47.63 55.76L-48.64 55.18L-49.79 54.71L-51.04 54.35L-52.37 54.04L-53.74 53.74L-55.12 53.41L-56.46 53.02L-57.71 52.51L-58.84 51.88L-59.82 51.09L-60.62 50.15L-61.25 49.07L-61.70 47.86L-61.99 46.54L-62.16 45.16L-62.25 43.75L-62.30 42.34L-62.37 40.97L-62.51 39.67L-62.75 38.45L-63.13 37.34L-63.68 36.32L-64.40 35.40L-65.28 34.56L-66.30 33.78L-67.43 33.03L-68.61 32.29L-69.80 31.52L-70.94 30.70L-71.98 29.81L-72.86 28.85L-73.56 27.80L-74.04 26.66L-74.31 25.44L-74.36 24.16L-74.22 22.83L-73.94 21.48L-73.55 20.12L-73.12 18.77L-72.71 17.46L-72.37 16.18L-72.15 14.94L-72.08 13.75L-72.21 12.60L-72.53 11.49L-73.03 10.39L-73.69 9.31L-74.48 8.22L-75.33 7.12L-76.19 6.00L-77.00 4.84L-77.70 3.66L-78.24 2.46L-78.58 1.23L-78.70 0.00L-78.58 -1.23L-78.24 -2.46L-77.70 -3.66L-77.00 -4.84L-76.19 -6.00L-75.33 -7.12L-74.48 -8.22L-73.69 -9.31L-73.03 -10.39L-72.53 -11.49L-72.21 -12.60L-72.08 -13.75L-72.15 -14.94L-72.37 -16.18L-72.71 -17.46L-73.12 -18.77L-73.55 -20.12L-73.94 -21.48L-74.22 -22.83L-74.36 -24.16L-74.31 -25.44L-74.04 -26.66L-73.56 -27.80L-72.86 -28.85L-71.98 -29.81L-70.94 -30.70L-69.80 -31.52L-68.61 -32.29L-67.43 -33.03L-66.30 -33.78L-65.28 -34.56L-64.40 -35.40L-63.68 -36.32L-63.13 -37.34L-62.75 -38.45L-62.51 -39.67L-62.37 -40.97L-62.30 -42.34L-62.25 -43.75L-62.16 -45.16L-61.99 -46.54L-61.70 -47.86L-61.25 -49.07L-60.62 -50.15L-59.82 -51.09L-58.84 -51.88L-57.71 -52.51L-56.46 -53.02L-55.12 -53.41L-53.74 -53.74L-52.37 -54.04L-51.04 -54.35L-49.79 -54.71L-48.64 -55.18L-47.63 -55.76L-46.74 -56.50L-45.97 -57.38L-45.31 -58.41L-44.72 -59.56L-44.18 -60.81L-43.65 -62.11L-43.10 -63.41L-42.48 -64.67L-41.78 -65.83L-40.97 -66.85L-40.04 -67.70L-38.99 -68.35L-37.82 -68.80L-36.56 -69.05L-35.22 -69.13L-33.84 -69.07L-32.43 -68.92L-31.03 -68.73L-29.67 -68.56L-28.35 -68.45L-27.11 -68.46L-25.93 -68.63L-24.83 -68.97L-23.79 -69.50L-22.81 -70.20L-21.86 -71.06L-20.93 -72.03L-19.99 -73.06L-19.03 -74.10L-18.03 -75.09L-16.98 -75.97L-15.88 -76.70L-14.73 -77.22L-13.53 -77.53L-12.29 -77.60L-11.02 -77.45L-9.74 -77.11L-8.46 -76.61L-7.18 -76.00L-5.93 -75.34L-4.70 -74.70L-3.50 -74.13L-2.32 -73.68L-1.15 -73.40L-0.00 -73.30L1.15 -73.40L2.32 -73.68L3.50 -74.13L4.70 -74.70L5.93 -75.34L7.18 -76.00L8.46 -76.61L9.74 -77.11L11.02 -77.45L12.29 -77.60L13.53 -77.53L14.73 -77.22L15.88 -76.70L16.98 -75.97L18.03 -75.09L19.03 -74.10L19.99 -73.06L20.93 -72.03L21.86 -71.06L22.81 -70.20L23.79 -69.50L24.83 -68.97L25.93 -68.63L27.11 -68.46L28.35 -68.45L29.67 -68.56L31.03 -68.73L32.43 -68.92L33.84 -69.07L35.22 -69.13L36.56 -69.05L37.82 -68.80L38.99 -68.35L40.04 -67.70L40.97 -66.85L41.78 -65.83L42.48 -64.67L43.10 -63.41L43.65 -62.11L44.18 -60.81L44.72 -59.56L45.31 -58.41L45.97 -57.38L46.74 -56.50L47.63 -55.76L48.64 -55.18L49.79 -54.71L51.04 -54.35L52.37 -54.04L53.74 -53.74L55.12 -53.41L56.46 -53.02L57.71 -52.51L58.84 -51.88L59.82 -51.09L60.62 -50.15L61.25 -49.07L61.70 -47.86L61.99 -46.54L62.16 -45.16L62.25 -43.75L62.30 -42.34L62.37 -40.97L62.51 -39.67L62.75 -38.45L63.13 -37.34L63.68 -36.32L64.40 -35.40L65.28 -34.56L66.30 -33.78L67.43 -33.03L68.61 -32.29L69.80 -31.52L70.94 -30.70L71.98 -29.81L72.86 -28.85L73.56 -27.80L74.04 -26.66L74.31 -25.44L74.36 -24.16L74.22 -22.83L73.94 -21.48L73.55 -20.12L73.12 -18.77L72.71 -17.46L72.37 -16.18L72.15 -14.94L72.08 -13.75L72.21 -12.60L72.53 -11.49L73.03 -10.39L73.69 -9.31L74.48 -8.22L75.33 -7.12L76.19 -6.00L77.00 -4.84L77.70 -3.66L78.24 -2.46L78.58 -1.23Z"/>
+<g fill="currentColor" text-anchor="middle"><text y="-5" font-family="Georgia" font-size="61" font-style="italic">7</text><text y="29" font-family="Arial" font-size="14" letter-spacing="2">ЛЕТ</text><text y="47" font-family="Arial" font-size="13" letter-spacing="1.6">ПРАКТИКИ</text></g></svg>
+<svg class="bloom" viewBox="0 0 220 310" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M128 306C160 234 95 218 117 141C118 108 164 93 178 59C198 13 178 1 155 18C127 39 116 96 114 139C116 90 112 53 89 35C58 12 45 38 62 70C75 96 100 109 114 140C80 94 26 78 13 98C-9 135 67 152 114 141C60 142 30 180 49 196C70 216 110 169 116 142C137 162 178 182 193 159C209 131 160 121 116 141C165 123 217 117 213 87C210 63 150 88 117 141Z"/>
+<path d="M135 274C145 215 204 208 215 178C210 237 175 246 135 274C99 222 55 254 18 215C40 274 107 248 135 274M115 142Q120 105 145 77M116 142Q98 99 84 89M115 141Q78 116 54 118M115 143Q129 130 163 109"/>
+</svg>
+</figure>
+</section>
+<div class="band" aria-hidden="true">Тело <b>✳</b> Чувства <b>✳</b> Желание <b>✳</b> Близость <b>✳</b> Удовольствие <b>✳</b> Тело</div>
+<section class="wrap block split" id="topics">
+<div><div class="tag">С чем работаю</div><h2>О чём можно<br><em>поговорить?</em></h2></div>
+<div>
+<details open><summary>«Я не понимаю, чего хочу»</summary><p>Бывает, что проще угадать желания партнёра, чем заметить свои. Можно начать с одной ситуации и разобраться, в какой момент вы соглашаетесь по привычке.</p></details>
+<details><summary>«Мы по-разному хотим близости»</summary><p>Когда одному хочется секса чаще, другому может быть трудно отказывать. Обсудим, как говорить о разнице в желаниях и оставаться внимательными друг к другу.</p></details>
+<details><summary>«Мне трудно расслабиться»</summary><p>Даже в спокойной обстановке вы замечаете сжатую челюсть или напряжённые плечи. Исследуем, в какие моменты это происходит и что помогает почувствовать опору.</p></details>
+<details><summary>«Я стесняюсь своего тела»</summary><p>Во время близости внимание уходит на то, как вы выглядите. Поговорим о том, откуда берётся этот оценивающий взгляд и как вернуть внимание к собственным ощущениям.</p></details>
+</div></section>
+<section id="about" class="about block"><div class="wrap split">
+<div><div class="tag">Обо мне</div><h2>Я Юлия.<br><em>7 лет практики</em></h2></div>
+<div><p>Я работаю на пересечении психологии, сексологии и телесно-ориентированной терапии.</p><p>Иногда на вопрос «Что вы чувствуете?» проще ответить «У меня перехватило дыхание». Для меня это уже начало разговора.</p><p>Вы сами решаете, чем делиться. Если какой-то вопрос кажется слишком личным, его можно отложить.</p></div>
+</div></section>
+<section class="bodywork block">
+<div class="wrap split">
+<svg class="orbit" viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+<g transform="rotate(0 200 200)"><ellipse cx="200" cy="200" rx="83" ry="188"/></g>
+<g transform="rotate(12.857142857142858 200 200)"><ellipse cx="200" cy="200" rx="83" ry="188"/></g>
+<g transform="rotate(25.714285714285715 200 200)"><ellipse cx="200" cy="200" rx="83" ry="188"/></g>
+<g transform="rotate(38.57142857142857 200 200)"><ellipse cx="200" cy="200" rx="83" ry="188"/></g>
+<g transform="rotate(51.42857142857143 200 200)"><ellipse cx="200" cy="200" rx="83" ry="188"/></g>
+<g transform="rotate(64.28571428571429 200 200)"><ellipse cx="200" cy="200" rx="83" ry="188"/></g>
+<g transform="rotate(77.14285714285714 200 200)"><ellipse cx="200" cy="200" rx="83" ry="188"/></g>
+<g transform="rotate(90 200 200)"><ellipse cx="200" cy="200" rx="83" ry="188"/></g>
+<g transform="rotate(102.85714285714286 200 200)"><ellipse cx="200" cy="200" rx="83" ry="188"/></g>
+<g transform="rotate(115.71428571428571 200 200)"><ellipse cx="200" cy="200" rx="83" ry="188"/></g>
+<g transform="rotate(128.57142857142858 200 200)"><ellipse cx="200" cy="200" rx="83" ry="188"/></g>
+<g transform="rotate(141.42857142857142 200 200)"><ellipse cx="200" cy="200" rx="83" ry="188"/></g>
+<g transform="rotate(154.28571428571428 200 200)"><ellipse cx="200" cy="200" rx="83" ry="188"/></g>
+<g transform="rotate(167.14285714285714 200 200)"><ellipse cx="200" cy="200" rx="83" ry="188"/></g>
+<path fill="currentColor" d="M200 141Q203 197 243 200Q203 203 200 259Q197 203 157 200Q197 197 200 141"/>
+</svg>
+<div><div class="tag">Телесно-ориентированная терапия</div>
+<h2>Как услышать<br><em>своё тело?</em></h2>
+<p>Представьте, что вас о чём-то просят. Вы уже говорите «да», а плечи поднимаются и дыхание на секунду замирает.</p>
+<p>На встрече мы можем замедлиться и вернуться к этому моменту. Что вы заметили? Что меняется, если вместо привычного «да» сказать «мне нужно подумать»?</p>
+<p>У одного ощущения может быть много причин. Вместе мы ищем, что оно значит именно для вас.</p></div>
+</div></section>
+<section class="wrap block" id="prices">
+<div class="tag">Направления и цены</div><h2>Выберите <em>консультацию</em></h2>
+<article class="service"><i>01</i><div><h3>Психология</h3><p>Когда трудно сказать «нет», справиться с тревогой или разобраться в отношениях.</p></div><span class="price">5 000 ₽</span><a class="btn small" aria-label="Записаться — Психология" href="https://t.me/YuliaRise?text=%D0%AE%D0%BB%D0%B8%D1%8F%2C%20%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%BD%D0%B0%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%C2%AB%D0%9F%D1%81%D0%B8%D1%85%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F%C2%BB.%20%D0%9A%D0%BE%D0%B3%D0%B4%D0%B0%20%D0%BC%D0%BE%D0%B6%D0%BD%D0%BE%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%3F" target="_blank" rel="noopener noreferrer">Записаться</a></article>
+<article class="service"><i>02</i><div><h3>Сексология</h3><p>Когда хочется понять, как меняется желание, обсудить удовольствие или трудности в интимной жизни.</p></div><span class="price">7 000 ₽</span><a class="btn small" aria-label="Записаться — Сексология" href="https://t.me/YuliaRise?text=%D0%AE%D0%BB%D0%B8%D1%8F%2C%20%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%BD%D0%B0%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%C2%AB%D0%A1%D0%B5%D0%BA%D1%81%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F%C2%BB.%20%D0%9A%D0%BE%D0%B3%D0%B4%D0%B0%20%D0%BC%D0%BE%D0%B6%D0%BD%D0%BE%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%3F" target="_blank" rel="noopener noreferrer">Записаться</a></article>
+<article class="service"><i>03</i><div><h3>Телесно-ориентированная терапия</h3><p>Когда хочется лучше чувствовать тело и замечать, как эмоции проявляются в движении, дыхании и напряжении.</p></div><span class="price">8 000 ₽</span><a class="btn small" aria-label="Записаться — Телесно-ориентированная терапия" href="https://t.me/YuliaRise?text=%D0%AE%D0%BB%D0%B8%D1%8F%2C%20%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%BD%D0%B0%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%C2%AB%D0%A2%D0%B5%D0%BB%D0%B5%D1%81%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%B0%D1%8F%20%D1%82%D0%B5%D1%80%D0%B0%D0%BF%D0%B8%D1%8F%C2%BB.%20%D0%9A%D0%BE%D0%B3%D0%B4%D0%B0%20%D0%BC%D0%BE%D0%B6%D0%BD%D0%BE%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%3F" target="_blank" rel="noopener noreferrer">Записаться</a></article>
+</section>
+<section class="wrap block split" id="faq">
+<div><div class="tag">Вопросы</div><h2>До первой<br><em>встречи</em></h2></div>
+<div><details><summary>Как выбрать направление?</summary><p>Если вам близки сразу несколько тем, напишите Юлии в Telegram. Можно коротко обозначить вопрос и уточнить, какой формат подойдёт и сколько будет стоить встреча.</p></details>
+<details><summary>Можно прийти без чёткого запроса?</summary><p>Да. Достаточно рассказать, что вас беспокоит, или вспомнить недавнюю ситуацию, к которой вы часто возвращаетесь мыслями.</p></details>
+<details><summary>Обязательно ли рассказывать подробности?</summary><p>Вы выбираете, насколько подробно говорить об интимной жизни. Начать можно и с самого чувства неловкости.</p></details>
+<details><summary>Как договориться о встрече?</summary><p>Выберите направление и нажмите «Записаться». Откроется чат в Telegram. Отправьте сообщение Юлии, чтобы согласовать время, место и продолжительность встречи.</p></details></div>
+</section>
+<section class="end block" id="contact"><div class="wrap">
+<svg width="65" height="65" viewBox="0 0 50 50" style="color:var(--pink)" aria-hidden="true"><use href="#flower"/></svg>
+<h2>Начнём <em>с разговора?</em></h2>
+<p>Можно просто поздороваться и спросить о свободном времени. Личные подробности оставим для встречи.</p>
+<a class="btn" target="_blank" rel="noopener noreferrer" href="https://t.me/YuliaRise?text=%D0%AE%D0%BB%D0%B8%D1%8F%2C%20%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%2C%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0%2C%20%D0%BA%D0%BE%D0%B3%D0%B4%D0%B0%20%D0%B5%D1%81%D1%82%D1%8C%20%D0%B2%D1%80%D0%B5%D0%BC%D1%8F%20%D0%B4%D0%BB%D1%8F%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D0%B8%3F">Написать в Telegram</a>
+</div></section>
+</main>
+<footer class="wrap"><a class="logo" href="#top">Юлия</a><a href="https://t.me/YuliaRise">@YuliaRise</a><a href="#top">Наверх ↑</a></footer>
+<script>
+const toggle=document.querySelector('#burger'),nav=document.querySelector('nav');
+function menu(open){nav.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open))}
+toggle.onclick=()=>menu(!nav.classList.contains('open'));
+document.addEventListener('click',e=>{if(!toggle.contains(e.target))menu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+if('IntersectionObserver' in window){
+ const watch=new IntersectionObserver(items=>{for(const item of items)if(item.isIntersecting){item.target.classList.add('play');watch.unobserve(item.target)}},{threshold:.35});
+ watch.observe(document.querySelector('.orbit'));
+}
+</script>
+</html>
+
+
